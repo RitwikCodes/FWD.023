@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProfLine - Contact Teachers</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="hero-header">
+    <nav class="nav-bar" aria-label="Main navigation">
+      <a class="brand-mark" href="../index.html">ProfLine</a>
+      <button class="nav-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-links" id="primary-navigation">
+        <a href="../index.html" class="nav-link">Live Directory</a>
+        <a href="contact.html" class="nav-link active" aria-current="page">Contact Teachers</a>
+        <a href="classtopics.html" class="nav-link">Class Topics</a>
+        <a href="requests.html" class="nav-link">My Requests</a>
+        <a href="faculty.html" class="nav-link">Faculty View</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle icon-theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.985 12.486A9 9 0 1 1 11.514 3.015a7 7 0 0 0 9.471 9.471Z" />
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+        </button>
+        <a class="login-button" href="login.html">Login</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <div class="live-badge">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Live Campus Queue • Real-Time Availability</span>
+      </div>
+      <h1 class="hero-title">Faculty support, without the wait.</h1>
+      <p>Contact faculty directly through their email.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Contact Faculty</h2>
+
+    <input class="filter-input" type="radio" id="contact-type-teaching" name="contact-faculty-type" checked>
+    <input class="filter-input" type="radio" id="contact-type-non-teaching" name="contact-faculty-type">
+    <div class="faculty-type-switch" role="radiogroup" aria-label="Choose faculty type">
+      <label for="contact-type-teaching">Teaching Faculty</label>
+      <label for="contact-type-non-teaching">Non-Teaching Faculty</label>
+    </div>
+
+    <div class="faculty-search contact-search-teaching" data-search-target="#contact-faculty-grid">
+      <label for="contact-faculty-search">Find a teaching faculty member</label>
+      <input
+        type="search"
+        id="contact-faculty-search"
+        class="faculty-search-input"
+        placeholder="Search by teacher name, department, or email"
+        aria-describedby="contact-faculty-search-status"
+      >
+      <p class="faculty-search-status" id="contact-faculty-search-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="faculty-search contact-search-non-teaching" data-search-target="#contact-non-teaching-grid">
+      <label for="contact-non-teaching-search">Find a non-teaching staff member</label>
+      <input
+        type="search"
+        id="contact-non-teaching-search"
+        class="faculty-search-input"
+        placeholder="Search by name, role, office, or email"
+        aria-describedby="contact-non-teaching-search-status"
+      >
+      <p class="faculty-search-status" id="contact-non-teaching-search-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <section class="faculty-grid" id="contact-faculty-grid">
+
+      <article class="faculty-card" data-dept="maths" id="teacher-neeraj">
+        <div class="card-header">
+          <div class="avatar">NKD</div>
+          <div>
+            <h3>Dr. Neeraj K. Dhanwani</h3>
+            <span class="badge dept">Maths</span>
+          </div>
+        </div>
+        <p>📍 ES203</p>
+        <p>✉️ <a href="mailto:neeraj.kumar@teachers.sau.ac.in">neeraj.kumar@teachers.sau.ac.in</a></p>
+      </article>
+
+      <article class="faculty-card" data-dept="eee" id="teacher-alok">
+        <div class="card-header">
+          <div class="avatar">AA</div>
+          <div>
+            <h3>Dr. Alok Agarwal</h3>
+            <span class="badge dept">EEE</span>
+          </div>
+        </div>
+        <p>📍 CSE226J</p>
+        <p>✉️ <a href="mailto:alok.agarwal@teachers.sau.ac.in">alok.agarwal@teachers.sau.ac.in</a></p>
+      </article>
+
+      <article class="faculty-card" data-dept="maths" id="teacher-amey">
+        <div class="card-header">
+          <div class="avatar">AD</div>
+          <div>
+            <h3>Dr. Amey S. Deshpande</h3>
+            <span class="badge dept">Maths</span>
+          </div>
+        </div>
+        <p>📍 Science Block, Room 101</p>
+        <p>✉️ <a href="mailto:amey.deshpande@teachers.sau.ac.in">amey.deshpande@teachers.sau.ac.in</a></p>
+      </article>
+
+      <article class="faculty-card" data-dept="english" id="teacher-ambalika">
+        <div class="card-header">
+          <div class="avatar">AG</div>
+          <div>
+            <h3>Dr. Ambalika Guha</h3>
+            <span class="badge dept">English</span>
+          </div>
+        </div>
+        <p>📍 Humanities Block, Room 204</p>
+        <p>✉️ <a href="mailto:ambalika.guha@teachers.sau.ac.in">ambalika.guha@teachers.sau.ac.in</a></p>
+      </article>
+
+      <article class="faculty-card" data-dept="cp" id="teacher-bijoy">
+        <div class="card-header">
+          <div class="avatar">BC</div>
+          <div>
+            <h3>Dr. Bijoy Chand Chatterjee</h3>
+            <span class="badge dept">CP (Coding)</span>
+          </div>
+        </div>
+        <p>📍 Tech Block, Lab 3</p>
+        <p>✉️ <a href="mailto:bijoy.chandra@teachers.sau.ac.in">bijoy.chandra@teachers.sau.ac.in</a></p>
+      </article>
+
+      <article class="faculty-card" data-dept="physics" id="teacher-preeti">
+        <div class="card-header">
+          <div class="avatar">PB</div>
+          <div>
+            <h3>Dr. Preeti Bhandari</h3>
+            <span class="badge dept">Physics</span>
+          </div>
+        </div>
+        <p>📍 Physics Lab, Room 302</p>
+        <p>✉️ <a href="mailto:preeti.bhandari@teachers.sau.ac.in">preeti.bhandari@teachers.sau.ac.in</a></p>
+      </article>
+
+      <article class="faculty-card" data-dept="eee" id="teacher-chandra">
+        <div class="card-header">
+          <div class="avatar">CK</div>
+          <div>
+            <h3>Dr. Chandra B. Kumar</h3>
+            <span class="badge dept">EEE</span>
+          </div>
+        </div>
+        <p>📍 Electrical Wing, Room 108</p>
+        <p>✉️ <a href="mailto:chandra.kumar@teachers.sau.ac.in">chandra.kumar@teachers.sau.ac.in</a></p>
+      </article>
+
+      <article class="faculty-card" data-dept="english" id="teacher-payel">
+        <div class="card-header">
+          <div class="avatar">PM</div>
+          <div>
+            <h3>Dr. Payel Mukherjee</h3>
+            <span class="badge dept">English</span>
+          </div>
+        </div>
+        <p>📍 Humanities Block, Room 206</p>
+        <p>✉️ <a href="mailto:payel.mukherjee@teachers.sau.ac.in">payel.mukherjee@teachers.sau.ac.in</a></p>
+      </article>
+
+      <article class="faculty-card" data-dept="cp" id="teacher-sandeep">
+        <div class="card-header">
+          <div class="avatar">SK</div>
+          <div>
+            <h3>Dr. Sandeep Kumar</h3>
+            <span class="badge dept">CP (Coding)</span>
+          </div>
+        </div>
+        <p>📍 CS Block, Lab 1</p>
+        <p>✉️ <a href="mailto:sandeep.kumar@teachers.sau.ac.in">sandeep.kumar@teachers.sau.ac.in</a></p>
+      </article>
+
+      <article class="faculty-card" data-dept="maths" id="teacher-sahil">
+        <div class="card-header">
+          <div class="avatar">S</div>
+          <div>
+            <h3>Dr. Sahil</h3>
+            <span class="badge dept">Maths</span>
+          </div>
+        </div>
+        <p>📍 Science Block, Room 103</p>
+        <p>✉️ <a href="mailto:sahil.maths@teachers.sau.ac.in">sahil.maths@teachers.sau.ac.in</a></p>
+      </article>
+
+      <article class="faculty-card" data-dept="cp" id="teacher-ankit">
+        <div class="card-header">
+          <div class="avatar">AJ</div>
+          <div>
+            <h3>Dr. Ankit Jain</h3>
+            <span class="badge dept">CP (Coding)</span>
+          </div>
+        </div>
+        <p>📍 IT Wing, Room 402</p>
+        <p>✉️ <a href="mailto:ankit.jain@teachers.sau.ac.in">ankit.jain@teachers.sau.ac.in</a></p>
+      </article>
+
+      <article class="faculty-card" data-dept="physics" id="teacher-girija">
+        <div class="card-header">
+          <div class="avatar">GS</div>
+          <div>
+            <h3>Dr. Girija Shankar</h3>
+            <span class="badge dept">Physics</span>
+          </div>
+        </div>
+        <p>📍 Physics Lab, Room 215</p>
+        <p>✉️ <a href="mailto:girija.shankar@teachers.sau.ac.in">girija.shankar@teachers.sau.ac.in</a></p>
+      </article>
+
+      <article class="faculty-card" data-dept="eee" id="teacher-tamalika">
+        <div class="card-header">
+          <div class="avatar">TC</div>
+          <div>
+            <h3>Dr. Tamalika Chaira</h3>
+            <span class="badge dept">EEE</span>
+          </div>
+        </div>
+        <p>📍 Electrical Wing, Room 305</p>
+        <p>✉️ <a href="mailto:tamalika.chaira@teachers.sau.ac.in">tamalika.chaira@teachers.sau.ac.in</a></p>
+      </article>
+
+      <article class="faculty-card" data-dept="physics" id="teacher-ankita">
+        <div class="card-header">
+          <div class="avatar">AG</div>
+          <div>
+            <h3>Dr. Ankita Gaur</h3>
+            <span class="badge dept">Physics</span>
+          </div>
+        </div>
+        <p>✉️ <a href="mailto:ankita.gaur@teachers.sau.ac.in">ankita.gaur@teachers.sau.ac.in</a></p>
+      </article>
+
+      <article class="faculty-card" data-dept="cp" id="teacher-shashank">
+        <div class="card-header">
+          <div class="avatar">SSS</div>
+          <div>
+            <h3>Dr. Shashank Sheshar Singh</h3>
+            <span class="badge dept">CP (Coding)</span>
+          </div>
+        </div>
+        <p>✉️ <a href="mailto:shashank.singh@teachers.sau.ac.in">shashank.singh@teachers.sau.ac.in</a></p>
+      </article>
+
+      <article class="faculty-card" data-dept="english" id="teacher-swati">
+        <div class="card-header">
+          <div class="avatar">SC</div>
+          <div>
+            <h3>Dr. Swati Chandra</h3>
+            <span class="badge dept">English</span>
+          </div>
+        </div>
+        <p>✉️ <a href="mailto:swati.chandra@teachers.sau.ac.in">swati.chandra@teachers.sau.ac.in</a></p>
+      </article>
+
+      <article class="faculty-card" data-dept="web-design" id="teacher-aanand">
+        <div class="card-header">
+          <div class="avatar">AU</div>
+          <div>
+            <h3>Mr. Aanand Upadhayay</h3>
+            <span class="badge dept">Web Design</span>
+          </div>
+        </div>
+        <p>✉️ <a href="mailto:anand.upadhayay@teachers.sau.ac.in">anand.upadhayay@teachers.sau.ac.in</a></p>
+      </article>
+
+    </section>
+
+    <section class="faculty-grid" id="contact-non-teaching-grid" aria-label="Non-teaching faculty">
+      <article class="faculty-card">
+        <div class="card-header">
+          <div class="avatar">PM</div>
+          <div>
+            <h3>Pranab K. Muhuri</h3>
+            <span class="badge dept">Non-Teaching Faculty</span>
+          </div>
+        </div>
+        <p>📍 Office 201 CSE</p>
+        <p>🕒 Available: 10:00 AM - 12:00 PM</p>
+        <p>✉️ <a href="mailto:pranabmuhuri@cs.sau.ac.in">pranabmuhuri@cs.sau.ac.in</a></p>
+      </article>
+
+      <article class="faculty-card">
+        <div class="card-header">
+          <div class="avatar">A</div>
+          <div>
+            <h3>Amitadev</h3>
+            <span class="badge dept">Non-Teaching Faculty</span>
+          </div>
+        </div>
+        <p>📍 Office 202 CSE</p>
+        <p>🕒 Available: 11:00 AM - 1:00 PM</p>
+        <p>✉️ <a href="mailto:amitadev@sau.int">amitadev@sau.int</a></p>
+      </article>
+
+      <article class="faculty-card">
+        <div class="card-header">
+          <div class="avatar">RR</div>
+          <div>
+            <h3>Reshma Rastogi</h3>
+            <span class="badge dept">Non-Teaching Faculty</span>
+          </div>
+        </div>
+        <p>📍 Office 203 CSE</p>
+        <p>🕒 Available: 12:00 PM - 2:00 PM</p>
+        <p>✉️ <a href="mailto:reshma.khemchandani@sau.ac.in">reshma.khemchandani@sau.ac.in</a></p>
+      </article>
+
+      <article class="faculty-card">
+        <div class="card-header">
+          <div class="avatar">AM</div>
+          <div>
+            <h3>Anshul Mathur</h3>
+            <span class="badge dept">Non-Teaching Faculty</span>
+          </div>
+        </div>
+        <p>📍 Office 204 CSE</p>
+        <p>🕒 Available: 1:00 PM - 3:00 PM</p>
+        <p>✉️ <a href="mailto:anshulmathur@sau.int">anshulmathur@sau.int</a></p>
+      </article>
+
+      <article class="faculty-card">
+        <div class="card-header">
+          <div class="avatar">AD</div>
+          <div>
+            <h3>Assistant Director FET</h3>
+            <span class="badge dept">Non-Teaching Faculty</span>
+          </div>
+        </div>
+        <p>📍 Office 205 CSE</p>
+        <p>🕒 Available: 2:00 PM - 4:00 PM</p>
+        <p>✉️ <a href="mailto:adir-fet@sau.int">adir-fet@sau.int</a></p>
+      </article>
+
+      <article class="faculty-card">
+        <div class="card-header">
+          <div class="avatar">VA</div>
+          <div>
+            <h3>Vipul Adhana</h3>
+            <span class="badge dept">IT Analyst</span>
+          </div>
+        </div>
+        <p>📍 Office 004 CSE</p>
+        <p>🕒 Available: 3:00 PM - 5:00 PM</p>
+        <p>✉️ <a href="mailto:vipul@sau.int">vipul@sau.int</a></p>
+      </article>
+
+      <article class="faculty-card">
+        <div class="card-header">
+          <div class="avatar">AJ</div>
+          <div>
+            <h3>Amit Kumar Jha</h3>
+            <span class="badge dept">Office Assistant</span>
+          </div>
+        </div>
+        <p>📍 Office 004 CSE</p>
+        <p>🕒 Available: 3:00 PM - 5:00 PM</p>
+        <p>✉️ <a href="mailto:amitkumarjha@sau.int">amitkumarjha@sau.int</a></p>
+      </article>
+
+      <article class="faculty-card">
+        <div class="card-header">
+          <div class="avatar">P</div>
+          <div>
+            <h3>Parmanand</h3>
+            <span class="badge dept">Office Assistant</span>
+          </div>
+        </div>
+        <p>📍 Office 004 CSE</p>
+        <p>🕒 Available: 3:00 PM - 5:00 PM</p>
+        <p>✉️ <a href="mailto:parmanand@sau.int">parmanand@sau.int</a></p>
+      </article>
+
+      <article class="faculty-card">
+        <div class="card-header">
+          <div class="avatar">MB</div>
+          <div>
+            <h3>Mukund Bhilwara</h3>
+            <span class="badge dept">Office Assistant</span>
+          </div>
+        </div>
+        <p>📍 Office 004 CSE</p>
+        <p>🕒 Available: 3:00 PM - 5:00 PM</p>
+        <p>✉️ <a href="mailto:mukundbhilwara@sau.int">mukundbhilwara@sau.int</a></p>
+      </article>
+
+      <article class="faculty-card">
+        <div class="card-header">
+          <div class="avatar">HG</div>
+          <div>
+            <h3>Himanshu Gangwar</h3>
+            <span class="badge dept">Labs</span>
+          </div>
+        </div>
+        <p>📍 Office 004 CSE</p>
+        <p>🕒 Available: 3:00 PM - 5:00 PM</p>
+        <p>✉️ <a href="mailto:himanshu.g@sau.int">himanshu.g@sau.int</a></p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <a class="footer-brand" href="../index.html">ProfLine</a>
+      <p>Helping students connect with faculty.</p>
+      <p class="footer-credit">Built by Ritwik · Having a problem? <a href="mailto:19.ritwik@gmail.com">Contact the administrator</a></p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="../index.html">Directory</a>
+        <a href="classtopics.html">Class Topics</a>
+        <a href="contact.html">Contact</a>
+        <a href="requests.html">My Requests</a>
+        <a href="faculty.html">Faculty View</a>
+      </nav>
+      <p class="footer-copyright">© 2026 ProfLine. All rights reserved.</p>
+    </div>
+  </footer>
+  <script src="../js/script.js" defer></script>
+</body>
+</html>

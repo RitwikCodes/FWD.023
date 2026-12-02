@@ -40,11 +40,11 @@ It also provides class-topic and contact directories, plus a faculty page for re
 | File | Purpose |
 | --- | --- |
 | `index.html` | Live faculty directory and doubt request form |
-| `contact.html` | Teaching and non-teaching staff contact directory |
-| `classtopics.html` | Class topics organized by section |
-| `requests.html` | Student request history and faculty responses |
-| `faculty.html` | Faculty request inbox and availability controls |
-| `login.html` | Demo login form and demo credentials |
-| `signup.html` | Signup page placeholder |
-| `script.js` | Demo login, search, filtering, local storage, and page interactions |
-| `style.css` | Shared layout, responsive rules, and themes |
+| `pages/contact.html` | Teaching and non-teaching staff contact directory |
+| `pages/classtopics.html` | Class topics organized by section |
+| `pages/requests.html` | Student request history and faculty responses |
+| `pages/faculty.html` | Faculty request inbox and availability controls |
+| `pages/login.html` | Demo login form and demo credentials |
+| `pages/signup.html` | Signup page placeholder |
+| `js/script.js` | Demo login, search, filtering, local storage, and page interactions |
+| `css/style.css` | Shared layout, responsive rules, and themes |
