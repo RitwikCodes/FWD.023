@@ -1635,6 +1635,27 @@ h2 {
   background: #1d4ed8;
 }
 
+.faculty-request-remove {
+  justify-self: start;
+  padding: 8px 13px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fff;
+  color: #b91c1c;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faculty-request-remove:hover {
+  background: #fef2f2;
+}
+
+.faculty-request-remove:focus-visible {
+  outline: 3px solid rgba(185, 28, 28, 0.3);
+  outline-offset: 2px;
+}
+
 .faculty-empty-state {
   padding: 40px 18px;
   border: 1px dashed #cbd5e1;
@@ -2114,6 +2135,16 @@ body.dark-mode .request-edit-panel textarea {
   border-color: #475569;
   background: #0f172a;
   color: #e2e8f0;
+}
+
+body.dark-mode .faculty-request-remove {
+  border-color: #7f1d1d;
+  background: #2b1720;
+  color: #fca5a5;
+}
+
+body.dark-mode .faculty-request-remove:hover {
+  background: #3b1b25;
 }
 
 body.dark-mode .faculty-search-input::placeholder,

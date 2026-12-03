@@ -16,6 +16,19 @@ const accounts = [
     password: "Teacher123!",
     name: "Dr. Riya Mehta",
     role: "faculty"
+  }, 
+    {
+    id: "Harvey.demo",
+    password: "Harvey123!",
+    name: "Harvey Specter",
+    role: "faculty"
+  },
+    {
+    id: "Sheldon.demo",
+    password: "Sheldon123!",
+    name: "Sheldon Cooper",
+    rollNo: "DEMO-2026-002",
+    role: "student"
   }
 ];
 
@@ -363,39 +376,103 @@ function renderFacultyRequests() {
   count.textContent = requests.length;
   list.innerHTML = "";
 
-  requests.forEach(function (request) {
+  requests.forEach(function (request, index) {
     const card = document.createElement("article");
     card.className = "faculty-request-card";
-    card.innerHTML =
-      "<h3>" + request.student + "</h3>" +
-      "<p>Roll number: " + request.rollNo + "</p>" +
-      "<p>Faculty: " + request.faculty + "</p>" +
-      "<p><strong>Doubt:</strong> " + request.doubt + "</p>" +
-      "<label>Status</label>" +
-      "<select class='faculty-status'>" +
-      "<option>Submitted</option><option>In progress</option>" +
-      "<option>Answered</option><option>Cancelled</option><option>Cleared</option>" +
-      "</select>" +
-      "<label>Teacher response</label>" +
-      "<textarea class='faculty-response'>" + request.response + "</textarea>" +
-      "<button class='faculty-request-save' type='button'>Save update</button>" +
-      "<button class='faculty-request-remove' type='button'>Remove doubt</button>";
 
-    card.querySelector(".faculty-status").value = request.status;
+    const topLine = document.createElement("div");
+    topLine.className = "faculty-request-topline";
+    const requestNumber = document.createElement("span");
+    requestNumber.className = "faculty-request-number";
+    requestNumber.textContent = "REQUEST #" + (index + 1);
+    const statusBadge = document.createElement("span");
+    statusBadge.className = "faculty-request-status " +
+      request.status.toLowerCase().replace(/\s+/g, "-");
+    statusBadge.textContent = request.status;
+    topLine.append(requestNumber, statusBadge);
+    card.appendChild(topLine);
 
-    card.querySelector(".faculty-request-save").addEventListener("click", function () {
-      const status = card.querySelector(".faculty-status").value;
+    const student = document.createElement("h3");
+    student.textContent = request.student;
+    card.appendChild(student);
+
+    const details = document.createElement("p");
+    details.className = "faculty-request-details";
+    details.textContent = "Roll number: " + request.rollNo +
+      " · Faculty: " + request.faculty;
+    card.appendChild(details);
+
+    const doubtLabel = document.createElement("p");
+    doubtLabel.className = "faculty-request-doubt-label";
+    doubtLabel.textContent = "Student's doubt";
+    card.appendChild(doubtLabel);
+
+    const doubt = document.createElement("p");
+    doubt.className = "faculty-request-doubt";
+    doubt.textContent = request.doubt;
+    card.appendChild(doubt);
+
+    if (request.submittedAt) {
+      const submittedAt = new Date(request.submittedAt);
+      if (!Number.isNaN(submittedAt.getTime())) {
+        const date = document.createElement("p");
+        date.className = "faculty-request-date";
+        date.textContent = "Submitted " + submittedAt.toLocaleString();
+        card.appendChild(date);
+      }
+    }
+
+    const controls = document.createElement("div");
+    controls.className = "faculty-request-controls";
+
+    const statusLabel = document.createElement("label");
+    statusLabel.textContent = "Status";
+    const statusSelect = document.createElement("select");
+    statusSelect.className = "faculty-status";
+    ["Submitted", "In progress", "Answered", "Cancelled", "Cleared"]
+      .forEach(status => addOption(statusSelect, status, status));
+    statusSelect.value = request.status;
+    statusLabel.appendChild(statusSelect);
+    controls.appendChild(statusLabel);
+
+    const responseLabel = document.createElement("label");
+    responseLabel.textContent = "Teacher response";
+    const response = document.createElement("textarea");
+    response.className = "faculty-response";
+    response.rows = 3;
+    response.value = request.response || "";
+    responseLabel.appendChild(response);
+    controls.appendChild(responseLabel);
+
+    const saveButton = document.createElement("button");
+    saveButton.className = "faculty-request-save";
+    saveButton.type = "button";
+    saveButton.textContent = "Save update";
+    controls.appendChild(saveButton);
+
+    const removeButton = document.createElement("button");
+    removeButton.className = "faculty-request-remove";
+    removeButton.type = "button";
+    removeButton.textContent = "Remove request";
+    controls.appendChild(removeButton);
+    card.appendChild(controls);
+
+    saveButton.addEventListener("click", function () {
+      const status = statusSelect.value;
       if (status === "Cleared") {
         removeRequest(request.id);
         return;
       }
       request.status = status;
-      request.response = card.querySelector(".faculty-response").value;
+      request.response = response.value;
       saveRequests(getRequests().map(item => item.id === request.id ? request : item));
+      statusBadge.className = "faculty-request-status " +
+        status.toLowerCase().replace(/\s+/g, "-");
+      statusBadge.textContent = status;
       renderStudentRequests();
     });
 
-    card.querySelector(".faculty-request-remove").addEventListener("click", function () {
+    removeButton.addEventListener("click", function () {
       removeRequest(request.id);
     });
 
