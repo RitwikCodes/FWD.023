@@ -14,13 +14,11 @@ python -m http.server 8000
 
 ## Publish on GitHub Pages
 
-1. Upload the ZIP contents to the root of your repository so `index.html`, `.nojekyll`, `assets/`, and `pages/` sit at the top level.
-2. In **Settings → Pages**, select **Deploy from a branch**, then select your publishing branch, usually `main`, and **/ (root)**. Save the settings.
-3. Once Pages displays **Visit site**, open that HTTPS URL. Navigation, assets, and legacy entry pages use relative paths, so they work under a project path such as `/FWD.023/`.
+1. Extract this ZIP and upload the files together to the root of your new branch. In GitHub's file list, `index.html`, `style.css`, `data.js`, `accounts.js`, `app.js`, `campus-hero.webp`, and the font files should all be side by side.
+2. In **Settings → Pages → Deploy from a branch**, select your new branch and **/ (root)**, then save.
+3. Open **Visit site** when the deployment finishes. The navigation uses hash links, and the legacy HTML entry files redirect to the corresponding views.
 
-Try **Sign up** with a sample student ID, sign out, then sign back in from the same browser. For the faculty flow, open the same published site in a second tab and choose a faculty demo account. Browser-local accounts and requests are specific to the site origin. Data created on localhost will not appear on GitHub Pages.
-
-See [GitHub’s publishing source guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+This upload uses a single folder level. Keep the filenames as shipped. Use the HTTPS Pages URL to try local student sign-up. Accounts, requests, and preferences still live in the visitor's browser.
 
 ## Try a request
 
@@ -40,9 +38,15 @@ The account dialog supports the four original demo profiles and student registra
 ## Source layout
 
 - `index.html` is the application entry point.
-- `assets/data.js` holds the faculty roster seed, staff records, and class topics.
-- `assets/app.js` handles views, filters, and requests.
-- `assets/accounts.js` handles the sign-in and sign-up forms and browser-local profiles.
-- `assets/style.css` contains the responsive layout and themes.
-- `pages/` keeps the original page URLs usable.
+- `data.js` holds the faculty roster seed, staff records, and class topics.
+- `app.js` handles views, filters, and requests.
+- `accounts.js` handles the sign-in and sign-up forms and browser-local profiles.
+- `style.css` contains the responsive layout and themes.
+- The top-level contact, class topics, requests, faculty, login, and signup pages redirect into the app.
 - Inter and DM Mono are bundled with their license files.
+
+## Design references
+
+- [Ritwik’s portfolio](https://ritwikcodes.github.io/portfolio/) for the large type, dotted grid, and small lime accents.
+- [Jatin Jangid’s portfolio](https://jackhijack.com/#home) for the fine grid lines and compact status readouts.
+- [Original ProfLine](https://ritwikcodes.github.io/FWD.023/) for the horizontal navigation and familiar faculty, topics, and request pages.
