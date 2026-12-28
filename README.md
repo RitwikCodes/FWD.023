@@ -46,9 +46,3 @@ The account dialog supports the four original demo profiles and student registra
 - `assets/style.css` contains the responsive layout and themes.
 - `pages/` keeps the original page URLs usable.
 - Inter and DM Mono are bundled with their license files.
-
-## Design references
-
-- [Ritwik’s portfolio](https://ritwikcodes.github.io/portfolio/) for the large type, dotted grid, and small lime accents.
-- [Jatin Jangid’s portfolio](https://jackhijack.com/#home) for the fine grid lines and compact status readouts.
-- [Original ProfLine](https://ritwikcodes.github.io/FWD.023/) for the horizontal navigation and familiar faculty, topics, and request pages.
