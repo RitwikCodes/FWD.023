@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Contacts | ProfLine</title>
+<script>
+  const match = location.hash.match(/^#teacher-([a-z]+)$/);
+  const facultyId = match?.[1] === 'payel' ? 'payal' : match?.[1];
+  location.replace('../index.html#contacts' + (facultyId ? '/faculty-' + facultyId : ''));
+</script>
+<a href="../index.html#contacts">Open contacts</a>
+</html>
+
