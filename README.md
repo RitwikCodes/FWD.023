@@ -12,13 +12,6 @@ To try the student and faculty workflows across tabs, serve this folder from one
 python -m http.server 8000
 ```
 
-## Publish on GitHub Pages
-
-1. Extract this ZIP and upload the files together to the root of your new branch. In GitHub's file list, `index.html`, `style.css`, `data.js`, `accounts.js`, `app.js`, `campus-hero.webp`, and the font files should all be side by side.
-2. In **Settings → Pages → Deploy from a branch**, select your new branch and **/ (root)**, then save.
-3. Open **Visit site** when the deployment finishes. The navigation uses hash links, and the legacy HTML entry files redirect to the corresponding views.
-
-This upload uses a single folder level. Keep the filenames as shipped. Use the HTTPS Pages URL to try local student sign-up. Accounts, requests, and preferences still live in the visitor's browser.
 
 ## Try a request
 
@@ -44,9 +37,3 @@ The account dialog supports the four original demo profiles and student registra
 - `style.css` contains the responsive layout and themes.
 - The top-level contact, class topics, requests, faculty, login, and signup pages redirect into the app.
 - Inter and DM Mono are bundled with their license files.
-
-## Design references
-
-- [Ritwik’s portfolio](https://ritwikcodes.github.io/portfolio/) for the large type, dotted grid, and small lime accents.
-- [Jatin Jangid’s portfolio](https://jackhijack.com/#home) for the fine grid lines and compact status readouts.
-- [Original ProfLine](https://ritwikcodes.github.io/FWD.023/) for the horizontal navigation and familiar faculty, topics, and request pages.
